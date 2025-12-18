@@ -1,0 +1,128 @@
+## Test Case Advanced Parking Management System
+
+### Test Case 1 – Park Motor (Regular Slot)
+**Input:**
+- Menu: 1 (Park Kendaraan)
+- Tipe Kendaraan: Motor
+- VIP: Tidak
+- Charging: Tidak
+
+**Proses:**
+Sistem mencari slot Regular yang tersedia dan membuat tiket parkir.
+
+**Output yang Diharapkan:**
+- Kendaraan berhasil diparkir
+- Slot Regular teralokasi
+- Tiket parkir dengan ID ditampilkan
+
+---
+
+### Test Case 2 – Park EV dengan Charging
+**Input:**
+- Menu: 1 (Park Kendaraan)
+- Tipe Kendaraan: EV
+- VIP: Tidak
+- Charging: Ya
+
+**Proses:**
+Sistem mengalokasikan EVSlot dan menandai kendaraan menggunakan charging.
+
+**Output yang Diharapkan:**
+- Kendaraan EV berhasil diparkir
+- Slot EV teralokasi
+- Charging fee akan ditambahkan saat unpark
+
+---
+
+### Test Case 3 – Park Mobil VIP
+**Input:**
+- Menu: 1 (Park Kendaraan)
+- Tipe Kendaraan: Mobil
+- VIP: Ya
+
+**Proses:**
+Sistem mengecek ketersediaan VIPSlot dan melakukan reservasi.
+
+**Output yang Diharapkan:**
+- Kendaraan VIP berhasil diparkir
+- Slot VIP teralokasi
+- Biaya parkir dikenakan surcharge VIP
+
+---
+
+### Test Case 4 – Park Saat Slot Penuh
+**Input:**
+- Semua slot sudah terisi
+- Menu: 1 (Park Kendaraan)
+- Tipe Kendaraan: Motor
+
+**Proses:**
+Sistem mencoba mencari slot yang sesuai namun tidak tersedia.
+
+**Output yang Diharapkan:**
+- Exception NoAvailableSlotException tertangkap
+- Pesan error ditampilkan:
+  `Slot parkir tidak tersedia`
+
+---
+
+### Test Case 5 – Reservasi VIP Saat Penuh
+**Input:**
+- Semua VIPSlot terisi
+- Menu: 1 (Park Kendaraan)
+- Tipe Kendaraan: Mobil
+- VIP: Ya
+
+**Proses:**
+Sistem mencoba melakukan reservasi VIP.
+
+**Output yang Diharapkan:**
+- Exception ReservationException tertangkap
+- Pesan error ditampilkan:
+  `VIP Slot penuh, reservasi gagal`
+
+---
+
+### Test Case 6 – Unpark dengan Ticket Tidak Valid
+**Input:**
+- Menu: 2 (Unpark Kendaraan)
+- Ticket ID: 999
+
+**Proses:**
+Sistem mencari ticket ID namun tidak ditemukan.
+
+**Output yang Diharapkan:**
+- Exception InvalidTicketException tertangkap
+- Pesan error ditampilkan:
+  `Ticket tidak valid`
+
+---
+
+### Test Case 7 – Parkir Lebih dari 24 Jam (Diskon)
+**Input:**
+- Menu: 2 (Unpark Kendaraan)
+- Ticket ID: (Valid)
+- Durasi Parkir: 30 jam
+
+**Proses:**
+Sistem menghitung biaya parkir dan menerapkan diskon 10%.
+
+**Output yang Diharapkan:**
+- Total biaya parkir ditampilkan
+- Diskon 10% diterapkan
+- Slot dibebaskan kembali
+
+---
+
+### Test Case 8 – Unpark Normal
+**Input:**
+- Menu: 2 (Unpark Kendaraan)
+- Ticket ID: (Valid)
+- Durasi Parkir: 5 jam
+
+**Proses:**
+Sistem menghitung biaya normal tanpa diskon.
+
+**Output yang Diharapkan:**
+- Biaya parkir ditampilkan
+- Slot kembali tersedia
